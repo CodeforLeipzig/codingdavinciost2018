@@ -6,6 +6,8 @@ export const create = (state) => {
     }
   ).addTo(museumMap);
   state.setMuseumMap(museumMap);
+  // keep the map reactive: recalculate size whenever its container changes
+  new ResizeObserver(() => museumMap.invalidateSize()).observe(museumMap.getContainer());
   return museumMap;
 };
 
