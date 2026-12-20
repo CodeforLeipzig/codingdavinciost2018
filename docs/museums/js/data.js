@@ -1,9 +1,9 @@
-define(["jquery", "leaflet", "leaflet.ajax", "show_museum_layer"], function ($, leaflet, leafletAjax, showMuseumLayers) {
-  return {
-    loadData: (state) => {
-      $.getJSON(`geojsons/museums.geojson`, data => {
-        showMuseumLayers(state, data);
-      })
-    }
-  }
-});
+import { showMuseumLayers } from './show_museum_layer.js';
+
+export function loadData(state) {
+  fetch('geojsons/museums.geojson')
+    .then(response => response.json())
+    .then(data => {
+      showMuseumLayers(state, data);
+    });
+}
