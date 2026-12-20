@@ -13,7 +13,5 @@ The original search was:
   way["tourism"="museum"](area.searchArea);
   relation["tourism"="museum"](area.searchArea);
 );
-// print results
-out body;
->;
-out skel qt;
+// print results: nodes with coordinates, ways/relations as center point only
+out center;
